@@ -1,0 +1,94 @@
+by
+  fun_induction first_index xs target with
+  | case1 =>
+    simp
+  | case2 head tail h_eq =>
+    have h_head : head = target := by
+      simpa only [decide_eq_true_eq] using h_eq
+    constructor
+    · constructor
+      · intro h
+        omega
+      · intro hn
+        have hm : target ∈ head :: tail := by
+          simp [h_head]
+        exact False.elim (hn hm)
+    · intro _
+      refine ⟨by omega, ?_, ?_, ?_⟩
+      · simp only [List.length_cons, Nat.cast_add, Nat.cast_one]
+        omega
+      · simpa using h_head
+      · intro j hj _
+        omega
+  | case3 head tail h_neq rest h_rest ih =>
+    have hn : head ≠ target := by
+      simpa only [decide_eq_true_eq] using h_neq
+    have hr : rest = -1 := by
+      simpa only [decide_eq_true_eq] using h_rest
+    have htr : first_index tail target = -1 := by
+      simpa only [rest] using hr
+    have ht_not : target ∉ tail := ih.1.mp htr
+    have hnm : target ∉ head :: tail := by
+      intro hm
+      rcases List.mem_cons.mp hm with heq | hm_tail
+      · exact hn heq.symm
+      · exact ht_not hm_tail
+    constructor
+    · constructor
+      · intro _
+        exact hnm
+      · intro _
+        rfl
+    · intro h
+      exact False.elim (h rfl)
+  | case4 head tail h_neq rest h_rest ih =>
+    have hn : head ≠ target := by
+      simpa only [decide_eq_true_eq] using h_neq
+    have hr : rest ≠ -1 := by
+      simpa only [decide_eq_true_eq] using h_rest
+    have htr : first_index tail target ≠ -1 := by
+      simpa only [rest] using hr
+    have ihp := ih.2 htr
+    have hge : 0 ≤ rest := by
+      simpa only [rest] using ihp.1
+    have hlt : rest < Int.ofNat tail.length := by
+      simpa only [rest] using ihp.2.1
+    have hat : tail[rest.toNat]! = target := by
+      simpa only [rest] using ihp.2.2.1
+    have hmin : ∀ j : Nat, j < rest.toNat → j < tail.length →
+        tail[j]! ≠ target := by
+      simpa only [rest] using ihp.2.2.2
+    have ht_mem : target ∈ tail := by
+      by_contra hnot
+      exact htr (ih.1.mpr hnot)
+    have hm : target ∈ head :: tail := List.mem_cons.mpr (Or.inr ht_mem)
+    have hnotneg : rest + 1 ≠ -1 := by omega
+    have h_nat : (rest + 1).toNat = rest.toNat + 1 := by omega
+    constructor
+    · constructor
+      · intro h_eq
+        exact False.elim (hnotneg h_eq)
+      · intro hnot
+        exact False.elim (hnot hm)
+    · intro _
+      refine ⟨by omega, ?_, ?_, ?_⟩
+      · simpa only [List.length_cons, Nat.cast_add, Nat.cast_one] using
+          (add_lt_add_right hlt (1 : Int))
+      · simpa only [h_nat, List.getElem!_eq_getElem?_getD,
+          List.getElem?_cons_succ] using hat
+      · intro j hj_before hj_valid
+        by_cases hjzero : j = 0
+        · subst j
+          simpa using hn
+        · have hjsucc : j = (j - 1) + 1 := by omega
+          have h_before : j - 1 < rest.toNat := by
+            rw [h_nat] at hj_before
+            omega
+          have h_valid : j - 1 < tail.length := by
+            simp only [List.length_cons] at hj_valid
+            omega
+          have htail_ne : tail[j - 1]! ≠ target :=
+            hmin (j - 1) h_before h_valid
+          rw [hjsucc]
+          simpa only [List.getElem!_eq_getElem?_getD,
+            List.getElem?_cons_succ] using htail_ne

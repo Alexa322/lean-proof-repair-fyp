@@ -1,0 +1,2 @@
+theorem stack_push_pop_correct (stack : List Int) (value : Int) :
+    stack_push_pop stack value = stack

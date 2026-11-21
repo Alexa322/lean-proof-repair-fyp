@@ -1,0 +1,2 @@
+theorem maximum_acc_correct (xs : List Int) (current : Int) :
+    maximum_acc xs current = xs.foldl (fun m x => max m x) current

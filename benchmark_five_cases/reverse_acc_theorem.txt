@@ -1,0 +1,2 @@
+theorem reverse_acc_correct (xs acc : List Int) :
+    reverse_acc xs acc = xs.reverse ++ acc

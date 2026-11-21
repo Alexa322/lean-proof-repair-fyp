@@ -1,0 +1,2 @@
+theorem factorial_correct (n : Int) (hn : 0 ≤ n) :
+    factorial n = Int.ofNat (Nat.factorial n.toNat)

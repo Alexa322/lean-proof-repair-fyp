@@ -1,0 +1,2 @@
+theorem sum_list_correct (xs : List Int) :
+    sum_list xs = xs.sum

@@ -1,0 +1,7 @@
+theorem binary_search_correct (xs : List Int) (target : Int)
+    (h_sorted : xs.Pairwise (· ≤ ·)) :
+    (binary_search xs target = -1 ↔ target ∉ xs) ∧
+    (binary_search xs target ≠ -1 →
+      0 ≤ binary_search xs target ∧
+      binary_search xs target < Int.ofNat xs.length ∧
+      xs[(binary_search xs target).toNat]? = some target)

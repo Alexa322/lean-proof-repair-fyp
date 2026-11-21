@@ -1,0 +1,38 @@
+
+.venv/
+.venv1/
+.venv*/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+api_key.py
+.DS_Store
+__MACOSX/
+runs/
+backup.zip
+
+# Python environments
+.venv/
+.venv1/
+.venv*/
+__pycache__/
+*.py[cod]
+
+# Credentials
+.env
+.env.*
+!.env.example
+api_key.py
+
+# IDE and macOS
+.idea/
+.DS_Store
+__MACOSX/
+
+# Generated experiment outputs
+runs/
+
+# Backups
+backup.zip
