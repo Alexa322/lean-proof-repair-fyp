@@ -1,0 +1,93 @@
+{
+  "provenance": "Stage 3.3.11 focused runs from original parser archive; raw Opus proof text and Lean diagnostic excerpts, not proofs or templates",
+  "factorial": {
+    "definition": "import Mathlib\n\ndef factorial (n : Int) : Int :=\n  if decide (n <= 0) then\n    1\n  else\n    (n * factorial ((n - 1)))\n",
+    "raw_rejected": "```lean\ntermination_by n.natAbs\ndecreasing_by\n  simp_wf\n  have h : ¬(n ≤ 0) := by simpa using h✝\n  omega\n```\n",
+    "rejection_reason": "response copies inaccessible Lean-generated hypothesis name(s): h✝. Names containing ✝ are display-only; do not use `at h✝²` or `exact h✝²`. Use tactics that access anonymous hypotheses without naming them, or explicitly introduce/rename a binder.",
+    "raw_second": "```lean\ntermination_by n.natAbs\ndecreasing_by\n  simp_wf\n  have : ¬(n ≤ 0) := by simpa using this\n  omega\n```\n",
+    "observed_errors": [
+      "line 12:36: Unknown identifier `this`"
+    ]
+  },
+  "maximum_acc": {
+    "errors": [
+      "line 30:8: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a - b ≥ 1\nwhere\n a := List.foldl (fun m x => if m ≤ x then x else m) head tail\n b := List.foldl (fun m x => if m ≤ x then x else m) current tail"
+    ],
+    "state_records": [
+      {
+        "pre_tactic_goal": "maximum_acc tail head = List.foldl (fun m x => max m x) (max current head) tail",
+        "compiler_goal": "⊢ List.foldl (fun m x => if m ≤ x then x else m) head tail = List.foldl (fun m x => if m ≤ x then x else m) (if current ≤ head then head else current) tail",
+        "pre_tactic_hypotheses": [
+          {
+            "name": "head",
+            "type": "ℤ",
+            "source_line": "head : ℤ"
+          },
+          {
+            "name": "tail",
+            "type": "List ℤ",
+            "source_line": "tail : List ℤ"
+          },
+          {
+            "name": "ih",
+            "type": "∀ (current : ℤ), maximum_acc tail current = List.foldl (fun m x => max m x) current tail",
+            "source_line": "ih : ∀ (current : ℤ), maximum_acc tail current = List.foldl (fun m x => max m x) current tail"
+          },
+          {
+            "name": "current",
+            "type": "ℤ",
+            "source_line": "current : ℤ"
+          },
+          {
+            "name": "h✝",
+            "type": "current < head",
+            "source_line": "h✝ : current < head"
+          }
+        ],
+        "goal_shape": "recursive_function_equality"
+      },
+      {
+        "pre_tactic_goal": "List.foldl (fun m x => if m ≤ x then x else m) current tail = List.foldl (fun m x => if m ≤ x then x else m) (if current ≤ head then head else current) tail",
+        "compiler_goal": null,
+        "pre_tactic_hypotheses": [
+          {
+            "name": "head",
+            "type": "ℤ",
+            "source_line": "head : ℤ"
+          },
+          {
+            "name": "tail",
+            "type": "List ℤ",
+            "source_line": "tail : List ℤ"
+          },
+          {
+            "name": "ih",
+            "type": "∀ (current : ℤ), maximum_acc tail current = List.foldl (fun m x => max m x) current tail",
+            "source_line": "ih : ∀ (current : ℤ), maximum_acc tail current = List.foldl (fun m x => max m x) current tail"
+          },
+          {
+            "name": "current",
+            "type": "ℤ",
+            "source_line": "current : ℤ"
+          },
+          {
+            "name": "h",
+            "type": "¬current < head",
+            "source_line": "h : ¬current < head"
+          }
+        ],
+        "goal_shape": "list_fold_equality"
+      }
+    ]
+  },
+  "binary_search": {
+    "definition": "import Mathlib\n\ndef binary_search (xs : List Int) (target : Int) : Int :=\n  match xs with\n  | [] =>\n    (-1)\n  | py_head_1 :: py_tail_2 =>\n    let mid := ((Int.ofNat (xs.length)).fdiv 2)\n    if decide (xs[Int.toNat mid]! = target) then\n      mid\n    else\n      if decide (xs[Int.toNat mid]! < target) then\n        let right := binary_search ((xs.drop (Int.toNat (mid + 1))).take (Int.toNat ((Int.ofNat (xs.length)) - (mid + 1)))) (target)\n        if decide (right = (-1)) then\n          (-1)\n        else\n          ((mid + 1) + right)\n      else\n        binary_search ((xs.drop (Int.toNat 0)).take (Int.toNat (mid - 0))) (target)\n",
+    "whole_first": "```lean\ntermination_by xs.length\ndecreasing_by\n  all_goals { simp_wf }\n  · have h1 : (mid + 1).toNat ≤ xs.length := by omega\n    have h2 : (xs.drop (mid + 1).toNat).length = xs.length - (mid + 1).toNat := by\n      simp [List.length_drop]\n    have h3 : ((Int.ofNat xs.length) - (mid + 1)).toNat ≤ (xs.drop (mid + 1).toNat).length := by\n      simp [h2]; omega\n    have h4 : (xs.drop (mid + 1).toNat).take ((Int.ofNat xs.length) - (mid + 1)).toNat.length ≤ xs.length - (mid + 1).toNat := by\n      simp [List.length_take, h2]; omega\n    omega\n  · have h1 : (xs.drop 0).take (mid - 0).toNat.length ≤ mid.toNat := by\n      simp [List.length_take, List.length_drop]; omega\n    have h2 : mid.toNat < xs.length := by\n      simp [mid]; omega\n    omega\n```\n",
+    "localized_second": "```lean\nall_goals { simp_wf }\n· have h_len : xs.length = py_tail_2.length + 1 := by simp [List.length_cons]\n  have h_mid : mid.toNat < xs.length := by\n    simp [mid]\n    omega\n  simp [List.length_drop, List.length_take]\n  omega\n· have h_len : xs.length = py_tail_2.length + 1 := by simp [List.length_cons]\n  have h_mid : mid.toNat < xs.length := by\n    simp [mid]\n    omega\n  simp [List.length_drop, List.length_take]\n  omega\n```\n",
+    "errors": [
+      "line 23:22: unsolved goals\ntarget : ℤ\nxs : List ℤ\npy_head_1 : ℤ\npy_tail_2 : List ℤ\nmid : ℤ := (Int.ofNat xs.length).fdiv 2\nh✝¹ : ¬decide (xs[mid.toNat]! = target) = true\nh✝ : decide (xs[mid.toNat]! < target) = true\n⊢ ↑xs.length ≤ ↑py_tail_2.length + ((↑xs.length).fdiv 2 + 1) ∨\n    xs.length ≤ py_tail_2.length + ((↑xs.length).fdiv 2 + 1).toNat",
+      "line 23:22: unsolved goals\ntarget : ℤ\nxs : List ℤ\npy_head_1 : ℤ\npy_tail_2 : List ℤ\nmid : ℤ := (Int.ofNat xs.length).fdiv 2\nh✝¹ : ¬decide (xs[mid.toNat]! = target) = true\nh✝ : ¬decide (xs[mid.toNat]! < target) = true\n⊢ (↑xs.length).fdiv 2 ≤ ↑py_tail_2.length ∨ xs.length ≤ py_tail_2.length",
+      "line 24:2: No goals to be solved"
+    ]
+  }
+}

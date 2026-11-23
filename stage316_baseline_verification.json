@@ -1,0 +1,238 @@
+{
+  "purpose": "read-only archive integrity and recorded-verdict audit; NOT an independent Lean recompile",
+  "run_id": "20261122_032324_955683_51c9cb",
+  "source_path": "/Users/nekurill/Desktop/year4/FYP/parser/runs/evaluations/opus_only_five_stage3_3_16/20261122_032324_955683_51c9cb",
+  "archive_sha256": null,
+  "all_checks_passed": true,
+  "passed": 35,
+  "total": 35,
+  "case_summary": {
+    "factorial": {
+      "status": "correctness_not_verified",
+      "verified": false,
+      "termination_verified": true,
+      "calls": 5,
+      "proof_origin": null,
+      "proof_path": "not_verified"
+    },
+    "reverse_acc": {
+      "status": "lean_verified",
+      "verified": true,
+      "termination_verified": true,
+      "calls": 1,
+      "proof_origin": "opus_generated_plus_local_cleanup",
+      "proof_path": "opus_whole_plus_deterministic_cleanup"
+    },
+    "maximum_acc": {
+      "status": "lean_verified",
+      "verified": true,
+      "termination_verified": true,
+      "calls": 4,
+      "proof_origin": "opus_generated",
+      "proof_path": "opus_whole_only"
+    },
+    "stack_push_pop": {
+      "status": "lean_verified",
+      "verified": true,
+      "termination_verified": true,
+      "calls": 1,
+      "proof_origin": "opus_generated",
+      "proof_path": "opus_whole_only"
+    },
+    "binary_search": {
+      "status": "termination_not_verified",
+      "verified": false,
+      "termination_verified": false,
+      "calls": 3,
+      "proof_origin": null,
+      "proof_path": "not_verified"
+    }
+  },
+  "checks": [
+    {
+      "check": "Run identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Controller version",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Same five requested cases",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Original benchmark completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Budget caps unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Recorded totals",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "14 distinct completed logical requests",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Ledger case counts",
+      "passed": true,
+      "detail": {
+        "factorial": 5,
+        "reverse_acc": 1,
+        "maximum_acc": 4,
+        "stack_push_pop": 1,
+        "binary_search": 3
+      }
+    },
+    {
+      "check": "No transport retry events in ledger",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "factorial: fixed source and theorem SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "factorial: recorded theorem verdict",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "factorial: request count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "reverse_acc: fixed source and theorem SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "reverse_acc: recorded theorem verdict",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "reverse_acc: request count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "reverse_acc: final and independent Lean files identical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "reverse_acc: zero reported final Lean errors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "reverse_acc: no prohibited proof placeholders",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "maximum_acc: fixed source and theorem SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "maximum_acc: recorded theorem verdict",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "maximum_acc: request count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "maximum_acc: final and independent Lean files identical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "maximum_acc: zero reported final Lean errors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "maximum_acc: no prohibited proof placeholders",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "stack_push_pop: fixed source and theorem SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "stack_push_pop: recorded theorem verdict",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "stack_push_pop: request count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "stack_push_pop: final and independent Lean files identical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "stack_push_pop: zero reported final Lean errors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "stack_push_pop: no prohibited proof placeholders",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "binary_search: fixed source and theorem SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "binary_search: recorded theorem verdict",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "binary_search: request count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Combined Lean file contains exactly successful theorems",
+      "passed": true,
+      "detail": [
+        "reverse_acc_correct",
+        "maximum_acc_correct",
+        "stack_push_pop_correct"
+      ]
+    },
+    {
+      "check": "No interrupted cases",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

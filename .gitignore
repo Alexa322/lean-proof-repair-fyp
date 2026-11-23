@@ -36,3 +36,7 @@ runs/
 
 # Backups
 backup.zip
+# Stage 3.3 freeze: secrets, virtualenvs, and generated files
+stage*_console.txt
+stage*_replay*/
+*.log

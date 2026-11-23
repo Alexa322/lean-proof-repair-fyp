@@ -1,0 +1,27 @@
+{
+  "definition": "def binary_search (xs : List Int) (target : Int) : Int :=\n  match xs with\n  | [] =>\n    (-1)\n  | py_head_1 :: py_tail_2 =>\n    let mid := ((Int.ofNat (xs.length)).fdiv 2)\n    if decide (xs[Int.toNat mid]! = target) then\n      mid\n    else\n      if decide (xs[Int.toNat mid]! < target) then\n        let right := binary_search ((xs.drop (Int.toNat (mid + 1))).take (Int.toNat ((Int.ofNat (xs.length)) - (mid + 1)))) (target)\n        if decide (right = (-1)) then\n          (-1)\n        else\n          ((mid + 1) + right)\n      else\n        binary_search ((xs.drop (Int.toNat 0)).take (Int.toNat (mid - 0))) (target)\n",
+  "initial_errors": [
+    "line 3:4: fail to show termination for\n  binary_search\nwith errors\nfailed to infer structural recursion:\nNot considering parameter target of binary_search:\n  it is unchanged in the recursive calls\nCannot use parameter xs:\n  failed to eliminate recursive application\n    binary_search (List.take (Int.ofNat xs.length - (mid + 1)).toNat (List.drop (mid + 1).toNat xs)) target\n\n\nfailed to prove termination, possible solutions:\n  - Use `have`-expressions to prove the remaining goals\n  - Use `termination_by` to specify a different well-founded relation\n  - Use `decreasing_by` to specify your own tactic for discharging this kind of goal\ntarget : ℤ\nxs : List ℤ\npy_head_1 : ℤ\npy_tail_2 : List ℤ\nmid : ℤ := (Int.ofNat xs.length).fdiv 2\nh✝¹ : ¬decide (xs[mid.toNat]! = target) = true\nh✝ : decide (xs[mid.toNat]! < target) = true\n⊢ sizeOf (List.take (↑xs.length - ((↑xs.length).fdiv 2 + 1)).toNat (List.drop ((↑xs.length).fdiv 2 + 1).toNat xs)) <\n    1 + sizeOf py_head_1 + sizeOf py_tail_2"
+  ],
+  "attempt1": "```lean\ntermination_by xs.length\ndecreasing_by\n  simp_wf\n  have h_len : xs.length = py_head_1 :: py_tail_2 |>.length := rfl\n  simp [h_len]\n  omega\n```\n",
+  "attempt2": "```lean\nsimp_wf\nhave h1 : (xs.drop (Int.toNat (mid + 1))).take (Int.toNat ((Int.ofNat xs.length) - (mid + 1))) |>.length < xs.length := by\n  simp [List.length_take, List.length_drop]\n  omega\nhave h2 : (xs.drop (Int.toNat 0)).take (Int.toNat (mid - 0)) |>.length < xs.length := by\n  simp [List.length_take, List.length_drop]\n  omega\nomega\n```\n",
+  "attempt3": "```lean\ntermination_by xs.length\ndecreasing_by\n  all_goals simp_wf\n  · have h_drop : (xs.drop (mid + 1).toNat).length = xs.length - (mid + 1).toNat := List.length_drop xs (mid + 1).toNat\n    have h_take : ((xs.drop (mid + 1).toNat).take (Int.ofNat xs.length - (mid + 1)).toNat).length ≤ (xs.drop (mid + 1).toNat).length := List.length_take_le (Int.ofNat xs.length - (mid + 1)).toNat (xs.drop (mid + 1).toNat)\n    omega\n  · have h_take : ((xs.drop 0).take (mid - 0).toNat).length ≤ (xs.drop 0).length := List.length_take_le (mid - 0).toNat (xs.drop 0)\n    simp [List.drop] at h_take\n    omega\n```\n",
+  "attempt1_errors": [
+    "line 24:27: Type mismatch\n  py_head_1 :: py_tail_2\nhas type\n  List ℤ\nbut is expected to have type\n  ℕ",
+    "line 25:8: Invalid argument: Variable `h_len` is not a proposition or let-declaration",
+    "line 25:2: `simp` made no progress"
+  ],
+  "attempt2_errors": [
+    "line 24:12: type expected, got\n  ((List.take (Int.ofNat xs.length - (mid + 1)).toNat (List.drop (mid + 1).toNat xs)).length : ℕ)",
+    "line 24:107: unexpected token '<'; expected command"
+  ],
+  "attempt3_errors": [
+    "line 24:84: Function expected at\n  List.length_drop\nbut this term has type\n  (List.drop ?m.141 ?m.142).length = List.length ?m.142 - ?m.141\n\nNote: Expected a function because this term is being applied to the argument\n  xs",
+    "line 25:136: Type mismatch\n  List.length_take_le (Int.ofNat xs.length - (mid + 1)).toNat (List.drop (mid + 1).toNat xs)\nhas type\n  (List.take (Int.ofNat xs.length - (mid + 1)).toNat (List.drop (mid + 1).toNat xs)).length ≤\n    (Int.ofNat xs.length - (mid + 1)).toNat\nbut is expected to have type\n  (List.take (Int.ofNat xs.length - (mid + 1)).toNat (List.drop (mid + 1).toNat xs)).length ≤\n    (List.drop (mid + 1).toNat xs).length",
+    "line 26:4: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e ≤ -1\n  d ≤ -1\n  c ≥ 0\n  b ≥ 0\n  b - c - d ≥ 2\n  b - c ≥ 1\n  b ≥ 0\n  a ≥ 0\n  a - b ≤ 0\nwhere\n a := ↑(List.take (Int.ofNat xs.length - (mid + 1)).toNat (List.drop (mid + 1).toNat xs)).length\n b := ↑xs.length\n c := ↑py_tail_2.length\n d := (↑xs.length).fdiv 2\n e := (Int.ofNat xs.length).fdiv 2",
+    "line 27:84: Type mismatch\n  List.length_take_le (mid - 0).toNat (List.drop 0 xs)\nhas type\n  (List.take (mid - 0).toNat (List.drop 0 xs)).length ≤ (mid - 0).toNat\nbut is expected to have type\n  (List.take (mid - 0).toNat (List.drop 0 xs)).length ≤ (List.drop 0 xs).length",
+    "line 29:4: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  b - c ≤ -1\n  a - b ≥ 1\nwhere\n a := (↑xs.length).fdiv 2\n b := ↑py_tail_2.length\n c := ↑xs.length"
+  ],
+  "historical_case_status": "termination_not_verified",
+  "evidence_only": true
+}

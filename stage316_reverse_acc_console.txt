@@ -1,0 +1,500 @@
+
+====================================================================================
+FYP — STAGE 3.3.16, PROOF-STATE-AWARE RESUMABLE OPUS-ONLY REPAIR
+====================================================================================
+MODE: NEW RUN
+REQUESTED CASES: reverse_acc
+BENCHMARK SCOPE: focused single-case, NOT a 5-case score
+MODEL: claude-opus-5-5 | LEAN PROJECT: /Users/nekurill/Desktop/year4/FYP/MyProject
+OPUS LOGICAL BUDGET: 35 | correctness: 4 | termination: 3
+API RETRIES (outer): 2 | transport failures do not spend additional proof slots
+REPLAY: saved responses are reused without new API calls; Lean checks rerun
+PUBLISH MyProject/check.lean: False
+RUN OUTPUT: /Users/nekurill/Desktop/year4/FYP/parser/runs/evaluations/opus_only_five_stage3_3_16/20261122_030632_323892_dcf5f9
+
+====================================================================================
+CASE: reverse_acc — ORIGINAL PYTHON FUNCTION
+====================================================================================
+Fixed Python source (NO regeneration):
+def reverse_acc(xs: list[int], acc: list[int]) -> list[int]:
+    if len(xs) == 0:
+        return acc
+    else:
+        return reverse_acc(xs[1:len(xs)], [xs[0]] + acc)
+
+Immutable theorem statement:
+theorem reverse_acc_correct (xs acc : List Int) :
+    reverse_acc xs acc = xs.reverse ++ acc
+
+====================================================================================
+reverse_acc — SEMANTIC AST AUDIT
+====================================================================================
+{
+  "auditor": "AST semantic risk audit (NOT a formal equivalence proof)",
+  "status": "needs_review",
+  "issue_count": 1,
+  "issues": [
+    {
+      "severity": "REVIEW",
+      "code": "INDEX_NOT_PROVEN_IN_BOUNDS",
+      "line": 5,
+      "column": 43,
+      "message": "Python raises IndexError for out-of-range indexing; Lean List.get! has different behavior. An explicit nonempty/bounds invariant or a runtime comparison is needed."
+    }
+  ],
+  "limitations": [
+    "Only checks selected Python indexing, slicing, and division risks.",
+    "No known risk does NOT establish Python/Lean equivalence.",
+    "Some REVIEW warnings are conservative: a containing branch may establish safety."
+  ]
+}
+
+====================================================================================
+reverse_acc — TRANSLATE PYTHON AST TO LEAN
+====================================================================================
+Original translator output:
+def reverse_acc (xs : List Int) (acc : List Int) : List Int :=
+  match xs with
+  | [] =>
+    acc
+  | py_head_1 :: py_tail_2 =>
+    reverse_acc (py_tail_2) (([py_head_1] ++ acc))
+Full AST printed to: /Users/nekurill/Desktop/year4/FYP/parser/runs/evaluations/opus_only_five_stage3_3_16/20261122_030632_323892_dcf5f9/case_runs/reverse_acc/full_ast_dump.txt
+
+====================================================================================
+reverse_acc — LEAN CHECK: TRANSLATED FUNCTION
+====================================================================================
+Function/termination verified: True
+  (no Lean errors)
+Lean verified the translated function; theorem header remains fixed.
+
+====================================================================================
+reverse_acc — DIFFERENTIAL TEST: PYTHON VS LEAN
+====================================================================================
+{
+  "status": "passed_examples",
+  "passed": true,
+  "count": 4,
+  "examples": [
+    {
+      "args": [
+        [],
+        []
+      ],
+      "python_output": [],
+      "lean_agrees": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        []
+      ],
+      "python_output": [
+        3,
+        2,
+        1
+      ],
+      "lean_agrees": true
+    },
+    {
+      "args": [
+        [
+          -2,
+          0,
+          9
+        ],
+        [
+          4
+        ]
+      ],
+      "python_output": [
+        9,
+        0,
+        -2,
+        4
+      ],
+      "lean_agrees": true
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "python_output": [
+        1,
+        5,
+        6
+      ],
+      "lean_agrees": true
+    }
+  ],
+  "note": "Passing a finite sample does not prove semantic equivalence."
+}
+STAGE 3.3.16 CONTROLLER: {"phase": "correctness", "action": "whole_proof", "verdict": "selected", "before_sha16": "e3b0c44298fc1c14", "after_sha16": "e3b0c44298fc1c14", "diagnostics_before": [], "diagnostics_after": [], "details": "Initial or final budget slot: whole proof"}
+
+====================================================================================
+OPUS REQUEST #1 — reverse_acc / correctness / attempt 1
+====================================================================================
+Model: claude-opus-5-5 | logical request: reverse_acc/correctness/01
+SYSTEM:
+Output exactly ONE fenced lean block and NO prose or alternatives. You are an expert in Lean 4 and Mathlib. Independently prove the supplied fixed theorem for the already verified Lean definition. Return ONLY the complete tactic proof starting with by. You will get the real Lean compiler errors if your proposal fails.
+
+USER:
+Write a NEW and COMPLETE Lean 4 proof of the FIXED theorem below.
+
+You must construct the proof yourself. There are no supplied generic proof
+candidates, functional-induction scaffolds, engineered hints, schemas, or
+previously successful proofs. You can independently choose any legitimate
+Lean / Mathlib tactics or lemmas. The function and theorem are IMMUTABLE.
+Return ONLY the Lean proof starting with `by`, not the theorem header.
+Return exactly ONE proof, not multiple options. The theorem binders already
+exist in the goal context; use `intro` only when the goal actually has binders.
+When repairing, preserve previously correct steps where feasible, changing the
+smallest failing portion. Do not use sorry/admit/axiom/unsafe/partial, add declarations, or weaken the
+statement. An independent Lean compiler check determines whether it worked.
+
+VERIFIED TRANSLATED FUNCTION (including termination if necessary):
+def reverse_acc (xs : List Int) (acc : List Int) : List Int :=
+  match xs with
+  | [] =>
+    acc
+  | py_head_1 :: py_tail_2 =>
+    reverse_acc (py_tail_2) (([py_head_1] ++ acc))
+
+ORIGINAL FIXED CORRECTNESS THEOREM:
+theorem reverse_acc_correct (xs acc : List Int) :
+    reverse_acc xs acc = xs.reverse ++ acc
+
+PREVIOUS OPUS PROOF (if any):
+(none)
+
+PREVIOUS REJECTION (if any):
+(none)
+
+TARGETED LEAN DIAGNOSTICS:
+(No previous Lean proof failure; this is the initial attempt.)
+
+
+STAGE 3.3.9 PROOF-STATE-AWARE REPAIR AUDIT (diagnostic metadata only; it supplies NO tactics or proof steps):
+Observed compiler failure classes: (none classified)
+Observed goal shapes: (none classified)
+All labels above are advisory syntax/diagnostic analysis. They do not prove a branch, establish Python/Lean equivalence, or override the Lean compiler.
+
+
+STAGE 3.3.16 ADAPTIVE REPAIR HISTORY (observations only; no proof steps or tactics are supplied):
+No previous Lean-checked strategy is recorded for this phase.
+The controller's strategy labels are bookkeeping only. Independently choose all mathematical proof steps; Lean's complete theorem check remains authoritative.
+
+
+ACTUAL OPUS RESPONSE — reverse_acc / correctness / 1
+```lean
+by
+  induction xs generalizing acc with
+  | nil => simp [reverse_acc]
+  | cons h t ih =>
+    simp [reverse_acc, ih, List.reverse_cons, List.append_assoc]
+```
+STAGE 3.3.16 CONTROLLER: {"phase": "correctness", "action": "whole", "verdict": "verified", "before_sha16": "e3b0c44298fc1c14", "after_sha16": "bdc16496df54723c", "diagnostics_before": [], "diagnostics_after": [], "details": "Compiler verdict on complete theorem", "progress_status": "verified", "progress": {"status": "verified", "before_issue_count": 0, "after_issue_count": 0, "before_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945", "after_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945", "cleared_diagnostic_instances": 0, "added_diagnostic_instances": 0, "evidence_only": true, "not_a_proof_verdict": false}}
+THEOREM LEAN VERDICT: PASSED
+  (no Lean errors)
+INDEPENDENT FINAL LEAN CHECK: PASSED
+  (no Lean errors)
+
+====================================================================================
+reverse_acc — SUCCESS: COMPLETE OPUS PROOF VERIFIED BY LEAN
+====================================================================================
+import Mathlib
+
+def reverse_acc (xs : List Int) (acc : List Int) : List Int :=
+  match xs with
+  | [] =>
+    acc
+  | py_head_1 :: py_tail_2 =>
+    reverse_acc (py_tail_2) (([py_head_1] ++ acc))
+
+theorem reverse_acc_correct (xs acc : List Int) :
+    reverse_acc xs acc = xs.reverse ++ acc := by
+  induction xs generalizing acc with
+  | nil => simp [reverse_acc]
+  | cons h t ih =>
+    simp [reverse_acc, ih, List.reverse_cons, List.append_assoc]
+
+CASE AUDIT: {
+  "stage_version": "3.3.16",
+  "semantic_audit": {
+    "auditor": "AST semantic risk audit (NOT a formal equivalence proof)",
+    "status": "needs_review",
+    "issue_count": 1,
+    "issues": [
+      {
+        "severity": "REVIEW",
+        "code": "INDEX_NOT_PROVEN_IN_BOUNDS",
+        "line": 5,
+        "column": 43,
+        "message": "Python raises IndexError for out-of-range indexing; Lean List.get! has different behavior. An explicit nonempty/bounds invariant or a runtime comparison is needed."
+      }
+    ],
+    "limitations": [
+      "Only checks selected Python indexing, slicing, and division risks.",
+      "No known risk does NOT establish Python/Lean equivalence.",
+      "Some REVIEW warnings are conservative: a containing branch may establish safety."
+    ]
+  },
+  "differential_result": {
+    "status": "passed_examples",
+    "passed": true,
+    "count": 4,
+    "examples": [
+      {
+        "args": [
+          [],
+          []
+        ],
+        "python_output": [],
+        "lean_agrees": true
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          []
+        ],
+        "python_output": [
+          3,
+          2,
+          1
+        ],
+        "lean_agrees": true
+      },
+      {
+        "args": [
+          [
+            -2,
+            0,
+            9
+          ],
+          [
+            4
+          ]
+        ],
+        "python_output": [
+          9,
+          0,
+          -2,
+          4
+        ],
+        "lean_agrees": true
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "python_output": [
+          1,
+          5,
+          6
+        ],
+        "lean_agrees": true
+      }
+    ],
+    "note": "Passing a finite sample does not prove semantic equivalence."
+  },
+  "diagnostic_strategy": "resumable_stateful_repair_controller_stage3_3_16",
+  "local_cleanup_attempts": 0,
+  "local_cleanup_successes": 0,
+  "localized_correctness_opus_calls": 0,
+  "whole_correctness_opus_calls": 1,
+  "localized_correctness_lean_successes": 0,
+  "localized_correctness_final_verified": 0,
+  "localized_termination_opus_calls": 0,
+  "whole_termination_opus_calls": 0,
+  "localized_termination_lean_successes": 0,
+  "localized_patches_checked": 0,
+  "termination_cleanup_attempts": 0,
+  "termination_cleanup_successes": 0,
+  "suffix_deletion_attempts": 0,
+  "suffix_deletion_successes": 0,
+  "error_state_promotions": 0,
+  "nonprogress_repairs": 0,
+  "branch_correctness_opus_calls": 0,
+  "whole_fallback_opus_calls": 0,
+  "structural_bullet_normalizations": 0,
+  "branch_header_preservations": 0,
+  "branch_header_patches_lean_checked": 0,
+  "branch_header_final_verified": 0,
+  "bullet_body_assemblies": 0,
+  "bullet_body_patches_lean_checked": 0,
+  "bullet_body_direct_lean_successes": 0,
+  "bullet_body_final_verified": 0,
+  "redundant_clear_after_subst_attempts": 0,
+  "redundant_clear_after_subst_successes": 0,
+  "structural_bullet_patches_lean_checked": 0,
+  "structural_bullet_direct_lean_successes": 0,
+  "structural_bullet_final_verified": 0,
+  "branch_progress_events": [],
+  "branch_error_clearance_events": 0,
+  "final_progress_preserving_sibling_requests": 0,
+  "final_progress_preserving_sibling_lean_checks": 0,
+  "final_progress_preserving_sibling_verified": 0,
+  "controller_events": [
+    {
+      "phase": "correctness",
+      "action": "whole_proof",
+      "verdict": "selected",
+      "before_sha16": "e3b0c44298fc1c14",
+      "after_sha16": "e3b0c44298fc1c14",
+      "diagnostics_before": [],
+      "diagnostics_after": [],
+      "details": "Initial or final budget slot: whole proof"
+    },
+    {
+      "phase": "correctness",
+      "action": "whole",
+      "verdict": "verified",
+      "before_sha16": "e3b0c44298fc1c14",
+      "after_sha16": "bdc16496df54723c",
+      "diagnostics_before": [],
+      "diagnostics_after": [],
+      "details": "Compiler verdict on complete theorem",
+      "progress_status": "verified",
+      "progress": {
+        "status": "verified",
+        "before_issue_count": 0,
+        "after_issue_count": 0,
+        "before_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "after_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "cleared_diagnostic_instances": 0,
+        "added_diagnostic_instances": 0,
+        "evidence_only": true,
+        "not_a_proof_verdict": false
+      }
+    }
+  ],
+  "error_aligned_probe_attempts": 0,
+  "error_aligned_probe_states": 0,
+  "error_aligned_feedback_prompts": 0,
+  "multi_branch_feedback_prompts": 0,
+  "max_distinct_cases_per_prompt": 0,
+  "max_distinct_states_per_prompt": 0,
+  "multi_goal_feedback_prompts": 0,
+  "same_case_multi_goal_feedback_prompts": 0,
+  "goal_state_feedback_prompts": 0,
+  "goal_state_feedback_facts": 0,
+  "localized_goal_state_probes": 0,
+  "whole_proof_goal_state_probes": 0,
+  "duplicate_strategy_responses": 0,
+  "induction_alignment_warnings": 0,
+  "fold_goal_classifications": 0,
+  "rewrite_failure_classifications": 0,
+  "simp_timeout_classifications": 0,
+  "termination_obligation_classifications": 0,
+  "termination_measure_history_records": 0,
+  "termination_distinct_measure_count": 0,
+  "termination_repeated_measure_observations": 0,
+  "termination_context_diagnostic_events": 0,
+  "termination_context_diagnostic_counts": {},
+  "termination_measure_reconsideration_gate_events": 0,
+  "termination_rejected_measure_memory_events": 0,
+  "termination_accessor_measure_recognitions": 0,
+  "cross_scope_repetition_observations": 0,
+  "unsupported_assumption_replays": 0,
+  "canonical_replay_guards": 0,
+  "fold_structural_feedback_events": 0,
+  "explicit_relation_claims_observed": 0,
+  "source_pattern_relation_cautions": 0,
+  "termination_scope_warnings": 0,
+  "termination_reflexive_equality_warnings": 0,
+  "termination_division_warnings": 0,
+  "termination_recurring_goal_observations": 0,
+  "localized_termination_goal_probe_attempts": 0,
+  "localized_termination_goal_probe_successes": 0,
+  "repair_strategy_history_records": 1,
+  "opus_response_history_records": 1,
+  "lean_checked_strategy_records": 1,
+  "strategy_repetition_observations": 0,
+  "regressed_repair_events": 0,
+  "progressing_repair_events": 0,
+  "adaptive_progress_metrics": {
+    "lean_checked_repair_events": 1,
+    "progress_verified": 1
+  },
+  "goal_shape_classification_counts": {},
+  "compiler_classification_events": 0,
+  "repeated_state_cycles": 0,
+  "case": "reverse_acc",
+  "status": "lean_verified",
+  "verified": true,
+  "translation_verified": true,
+  "termination_verified": true,
+  "theorem_verified": true,
+  "termination_opus_calls": 0,
+  "correctness_opus_calls": 1,
+  "model_calls": 1,
+  "generic_proof_attempts": 0,
+  "engineered_proof_attempts": 0,
+  "schema_attempts": 0,
+  "cached_proof_attempts": 0,
+  "proof_origin": "opus_generated",
+  "verified_file": "/Users/nekurill/Desktop/year4/FYP/parser/runs/evaluations/opus_only_five_stage3_3_16/20261122_030632_323892_dcf5f9/case_runs/reverse_acc/check.lean",
+  "api_transport": {
+    "logical_requests": 1,
+    "api_attempts_started": 1,
+    "retry_invocations": 0,
+    "transient_failures": 0,
+    "permanent_failures": 0
+  },
+  "proof_path_attribution": {
+    "proof_path": "opus_whole_only",
+    "verified": true,
+    "localized_model_requests": 0,
+    "cleanup_attempts": 0,
+    "cleanup_successes": 0,
+    "transport_attempts": 1,
+    "logical_model_requests": 1
+  },
+  "severity_audit_files": 0,
+  "correctness_goal_probe_files": 0,
+  "elapsed_seconds": 281.75
+}
+
+====================================================================================
+FINAL RESULT — STAGE 3.3.16
+====================================================================================
+reverse_acc        | lean_verified              | logical Opus 1 | verified True
+COMBINED LEAN CHECK: PASSED
+  (no Lean errors)
+OBSERVED VERIFIED: 1 / 1
+MODEL TRANSPORT: {
+  "logical_opus_requests": 1,
+  "api_attempts_started": 1,
+  "outer_retry_invocations": 0,
+  "transient_api_failures": 0,
+  "permanent_api_failures": 0,
+  "completed_opus_responses": 1,
+  "pending_opus_requests": 0,
+  "replayed_responses_this_session": 0,
+  "resumed_pending_requests_this_session": 0,
+  "sdk_internal_retries_visible": false
+}
+REPORT: /Users/nekurill/Desktop/year4/FYP/parser/runs/evaluations/opus_only_five_stage3_3_16/20261122_030632_323892_dcf5f9/summary.json
+CHECKPOINT: /Users/nekurill/Desktop/year4/FYP/parser/runs/evaluations/opus_only_five_stage3_3_16/20261122_030632_323892_dcf5f9/run_state.json
+Files saved under: /Users/nekurill/Desktop/year4/FYP/parser/runs/evaluations/opus_only_five_stage3_3_16/20261122_030632_323892_dcf5f9
+Elapsed seconds: 338.91

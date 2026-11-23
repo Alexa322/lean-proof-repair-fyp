@@ -1,0 +1,29 @@
+{
+  "provenance": "Stage 3.3.14 binary-search Lean-only/Opus benchmark log; compiler text only",
+  "definition_fragment": "def binary_search (xs : List Int) (target : Int) : Int :=\n  match xs with\n  | [] => -1\n  | x :: tail => let mid := ((Int.ofNat xs.length).fdiv 2)\n    binary_search (xs.take mid.toNat) target",
+  "attempts": {
+    "1": {
+      "errors": [
+        "line 24:2: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≤ -1\n  b ≥ 0\n  a ≥ 0\n  a - b - c ≥ 2\n  a - b ≥ 1\nwhere\n a := ↑xs.length\n b := ↑py_tail_2.length\n c := (↑xs.length).fdiv 2"
+      ],
+      "proof": "termination_by xs.length\ndecreasing_by\n  all_goals simp_wf\n  omega\n"
+    },
+    "2": {
+      "errors": [
+        "line 24:50: `simp` made no progress",
+        "line 25:4: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≤ -1\n  a ≥ 0\nwhere\n a := ↑py_tail_2.length\n b := (↑xs.length).fdiv 2",
+        "line 26:50: `simp` made no progress",
+        "line 27:4: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 0\n  a - b ≤ -1\nwhere\n a := ↑py_tail_2.length\n b := (↑xs.length).fdiv 2"
+      ],
+      "proof": "termination_by xs.length\ndecreasing_by\n  all_goals simp_wf\n  · have : xs.length = py_tail_2.length + 1 := by simp [List.length_cons]\n    omega\n  · have : xs.length = py_tail_2.length + 1 := by simp [List.length_cons]\n    omega\n"
+    },
+    "3": {
+      "errors": [
+        "line 24:4: `simp` made no progress",
+        "line 26:4: `simp` made no progress"
+      ],
+      "proof": "termination_by xs.length\ndecreasing_by\n  all_goals simp_wf\n  · simp [List.length_drop, List.length_take]\n    omega\n  · simp [List.length_drop, List.length_take]\n    omega\n"
+    }
+  },
+  "trace_state": "target : ℤ\nxs : List ℤ\npy_head_1 : ℤ\npy_tail_2 : List ℤ\nmid : ℤ := (Int.ofNat xs.length).fdiv 2\nh✝¹ : ¬decide (xs[mid.toNat]! = target) = true\nh✝ : decide (xs[mid.toNat]! < target) = true\n⊢ (List.take (Int.ofNat xs.length - ((Int.ofNat xs.length).fdiv 2 + 1)).toNat\n        (List.drop ((Int.ofNat xs.length).fdiv 2 + 1).toNat xs)).length <\n    (py_head_1 :: py_tail_2).length\n\ntarget : ℤ\nxs : List ℤ\npy_head_1 : ℤ\npy_tail_2 : List ℤ\nmid : ℤ := (Int.ofNat xs.length).fdiv 2\nh✝¹ : ¬decide (xs[mid.toNat]! = target) = true\nh✝ : ¬decide (xs[mid.toNat]! < target) = true\n⊢ (List.take ((Int.ofNat xs.length).fdiv 2 - 0).toNat (List.drop (Int.toNat 0) xs)).length <\n    (py_head_1 :: py_tail_2).length"
+}
