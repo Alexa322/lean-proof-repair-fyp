@@ -1,0 +1,6 @@
+case,function_verified,termination_verified,theorem_verified,termination_opus_calls,correctness_opus_calls,total_opus_calls,elapsed_case_seconds,differential_example_count,semantic_audit_warnings,successful_proof_path,status
+factorial,True,True,False,1,4,5,1134.66,4,0,not_verified,correctness_not_verified
+reverse_acc,True,True,True,0,1,1,299.25,4,1,opus_whole_plus_deterministic_cleanup,lean_verified
+maximum_acc,True,True,True,0,4,4,801.8,3,2,opus_whole_only,lean_verified
+stack_push_pop,True,True,True,0,1,1,278.46,3,0,opus_whole_only,lean_verified
+binary_search,False,False,False,3,0,3,346.77,0,4,not_verified,termination_not_verified

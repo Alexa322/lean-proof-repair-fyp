@@ -1,0 +1,24 @@
+{
+  "source_experiment_id": "20261122_032324_955683_51c9cb",
+  "archive_sha256": "982947b90ed521ad561de45f42b743748676fc6d09f2edb7ca92cedc2fe5b3be",
+  "stage_version": "3.3.16",
+  "source_type": "original recorded evidence; no new Lean verification",
+  "case_count": 5,
+  "function_verified": 4,
+  "theorem_verified": 3,
+  "theorem_verification_rate": 0.6,
+  "total_logical_opus_calls": 14,
+  "global_budget": 35,
+  "recorded_transport_retries": 0,
+  "direct_model_proof_successes": 2,
+  "cleanup_assisted_proof_successes": 1,
+  "observed_differential_examples": 14,
+  "semantic_audit_warning_count": 7,
+  "sum_reported_case_elapsed_seconds": 2860.94,
+  "limitations": [
+    "one five-case run",
+    "no fresh Lean rerun",
+    "no formal Python/Lean semantic equivalence proof",
+    "no causal comparison of repair methods"
+  ]
+}
