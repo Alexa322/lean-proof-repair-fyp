@@ -1,2 +1,0 @@
-theorem sum_positive_correct (xs : List Int) :
-    sum_positive xs = (xs.filter (fun x => decide (x > 0))).sum

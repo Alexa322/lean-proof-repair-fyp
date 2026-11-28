@@ -1,11 +1,10 @@
 {
   "purpose": "read-only archive integrity and recorded-verdict audit; NOT an independent Lean recompile",
   "run_id": "20261122_032324_955683_51c9cb",
-  "source_path": "/Users/nekurill/Desktop/year4/FYP/parser/runs/evaluations/opus_only_five_stage3_3_16/20261122_032324_955683_51c9cb",
-  "archive_sha256": null,
+  "archive_sha256": "982947b90ed521ad561de45f42b743748676fc6d09f2edb7ca92cedc2fe5b3be",
   "all_checks_passed": true,
-  "passed": 35,
-  "total": 35,
+  "passed": 36,
+  "total": 36,
   "case_summary": {
     "factorial": {
       "status": "correctness_not_verified",
@@ -49,6 +48,11 @@
     }
   },
   "checks": [
+    {
+      "check": "ZIP content SHA-256 matches archived experiment",
+      "passed": true,
+      "detail": "982947b90ed521ad561de45f42b743748676fc6d09f2edb7ca92cedc2fe5b3be"
+    },
     {
       "check": "Run identity",
       "passed": true,

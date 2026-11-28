@@ -40,3 +40,6 @@ backup.zip
 stage*_console.txt
 stage*_replay*/
 *.log
+
+# Lake build and downloaded dependencies
+lean-project/.lake/
