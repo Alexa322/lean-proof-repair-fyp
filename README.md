@@ -11,7 +11,25 @@ No installation or model access is required to read these files.
 - [Saved Lean proofs](evidence/proofs/) contains the original independent-check files for list reversal, maximum, and stack push/pop. They came from the frozen run, including the audited cleanup for list reversal.
 - [Diagnostic excerpts](evidence/failure-diagnostics.md) show where factorial correctness and binary-search termination failed.
 
-The full run archive is kept separately. Its SHA-256 is `982947b90ed521ad561de45f42b743748676fc6d09f2edb7ca92cedc2fe5b3be`. If you have the original ZIP, run `python verify_stage316_baseline.py /path/to/run.zip --out /tmp/stage316-audit.json` to check the archive and recorded verdicts without calling Lean or Opus.
+The [sanitized run ZIP](evidence/20261122_032324_955683_51c9cb-sanitized.zip) contains the original run evidence with local personal paths and macOS metadata removed. Its SHA-256 is `68ed938de185aa35c332057999e842da5957614b6fb89333ec72e832356cb82f`.
+
+Run these commands from the repository root. Confirm the checksum before extracting.
+
+```sh
+zipfile=evidence/20261122_032324_955683_51c9cb-sanitized.zip
+shasum -a 256 "$zipfile"
+```
+
+```sh
+audit_dir=$(mktemp -d)
+unzip -q "$zipfile" -d "$audit_dir"
+run="$audit_dir/20261122_032324_955683_51c9cb"
+cat "$run/summary.csv"
+less "$run/opus_request_ledger.json"
+python3 verify_stage316_baseline.py "$run" --out /tmp/stage316-audit.json
+```
+
+Directory mode performs 35 checks on the saved run. ZIP mode of the verifier is reserved for the private original archive, whose checksum is different.
 
 ## Recheck the saved proofs without Opus
 
